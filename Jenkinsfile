@@ -1,14 +1,14 @@
 pipeline {
+
     agent any
 
-    tools {
-        gradle 'Gradle8'
-    }
-
     stages {
+
         stage('Checkout') {
             steps {
-                checkout scm
+                git branch: 'main',
+                credentialsId: 'github-ssh',
+                url: 'git@github.com:Dharmendra052/jenkins-gradle-demo.git'
             }
         }
 
@@ -18,16 +18,18 @@ pipeline {
             }
         }
 
-        stage('List Artifacts') {
+        stage('Docker Build') {
             steps {
-                sh 'ls -l build/libs'
+                sh 'docker build -t gradle-demo:v1 .'
             }
         }
+
+        stage('List Images') {
+            steps {
+                sh 'docker images'
+            }
+        }
+
     }
 
-    post {
-        success {
-            echo 'Gradle Build Successful!'
-        }
-    }
 }
