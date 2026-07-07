@@ -1,14 +1,16 @@
 pipeline {
-
     agent any
 
-    stages {
+    tools {
+        gradle 'Gradle88888888'   // Use the exact name configured in Jenkins
+    }
 
+    stages {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                credentialsId: 'github-ssh',
-                url: 'git@github.com:Dharmendra052/jenkins-gradle-demo.git'
+                    credentialsId: 'github-ssh',
+                    url: 'git@github.com:Dharmendra052/jenkins-gradle-demo.git'
             }
         }
 
@@ -29,7 +31,5 @@ pipeline {
                 sh 'docker images'
             }
         }
-
     }
-
 }
