@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     tools {
-        gradle 'Gradle88888888'   // Use the exact name configured in Jenkins
+        gradle 'Gradle8'   // Use the exact name configured in Jenkins
     }
 
     stages {
