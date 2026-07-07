@@ -1,8 +1,11 @@
 pipeline {
     agent any
 
-    stages {
+    tools {
+        gradle 'Gradle8'
+    }
 
+    stages {
         stage('Checkout') {
             steps {
                 checkout scm
